@@ -12,5 +12,6 @@ preferred-citation:
     - {family-names: Mansour, given-names: Omar}
     - {family-names: Aboelela, given-names: Eman}
     - {family-names: Nimr, given-names: Clara}
-  collection-title: "NeurIPS 2026 Workshop (ReMuCAI)"
+  collection-title: "NeurIPS 2026 Workshop on Real-Time Multimodal Conversational AI (ReMuCAI)"
+  url: "https://openreview.net/forum?id=LRWr3ldU0S"
   year: 2026

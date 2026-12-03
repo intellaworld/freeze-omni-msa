@@ -4,12 +4,12 @@
 
 ### A Comparative Evaluation of Frozen-LLM and Cascaded Speech-to-Speech Architectures
 
-**NeurIPS 2026 Workshop · ReMuCAI 2026 · Paper 20**
+**NeurIPS 2026 Workshop on Real-Time Multimodal Conversational AI ([ReMuCAI](https://sites.google.com/view/remucai)) · Paris, 13 December 2026**
 
 Omar Mansour · Eman Aboelela · Clara Nimr
 Intella, Cairo, Egypt
 
-[Paper](TBD) · [Poster](docs/poster.pdf)
+[Paper (OpenReview)](https://openreview.net/forum?id=LRWr3ldU0S) · [Poster](docs/poster.pdf)
 
 </div>
 
@@ -109,7 +109,8 @@ Next steps are unseen human speakers, an optimized streaming cascade, more judge
 @inproceedings{mansour2026freezeomnimsa,
   title     = {Freeze-Omni for Modern Standard Arabic: A Comparative Evaluation of Frozen-LLM and Cascaded Speech-to-Speech Architectures},
   author    = {Mansour, Omar and Aboelela, Eman and Nimr, Clara},
-  booktitle = {NeurIPS 2026 Workshop on [TBD: ReMuCAI full name]},
+  booktitle = {NeurIPS 2026 Workshop on Real-Time Multimodal Conversational AI (ReMuCAI)},
+  url       = {https://openreview.net/forum?id=LRWr3ldU0S},
   year      = {2026}
 }
 ```
