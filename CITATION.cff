@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Freeze-Omni for Modern Standard Arabic"
+authors:
+  - {family-names: Mansour, given-names: Omar, affiliation: Intella}
+  - {family-names: Aboelela, given-names: Eman, affiliation: Intella}
+  - {family-names: Nimr, given-names: Clara, affiliation: Intella}
+preferred-citation:
+  type: conference-paper
+  title: "Freeze-Omni for Modern Standard Arabic: A Comparative Evaluation of Frozen-LLM and Cascaded Speech-to-Speech Architectures"
+  authors:
+    - {family-names: Mansour, given-names: Omar}
+    - {family-names: Aboelela, given-names: Eman}
+    - {family-names: Nimr, given-names: Clara}
+  collection-title: "NeurIPS 2026 Workshop (ReMuCAI)"
+  year: 2026

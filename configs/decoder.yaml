@@ -1,0 +1,17 @@
+# Reference hyperparameters from the paper (Section 4.3–4.4). Documentation only; not a runnable config.
+codec:
+  type: TiCodec-based, single codebook
+  codebook_size: 1024
+  tokens_per_second: 40
+  sample_rate: 24000
+  segment_seconds: 3
+  losses: [reconstruction, codebook, commitment, adversarial]
+decoder:
+  type: NAR + AR (VALL-E style)
+  hidden_size: 896
+  llm_projection: {in: 3584, out: 896}
+stages:
+  1: {trains: [codec], batch_size: 16}
+  2: {trains: [nar_decoder, ar_decoder, linear_projection], objective: teacher_forcing_on_codec_tokens, lr: 5.0e-5, batch_size: 4}
+  3: {trains: [prefix_projection, prefix_decoder_layers], frozen: [nar_decoder, ar_decoder], conditioning: llm_hidden_states_as_kv_prefix, lr: 5.0e-5, batch_size: 4}
+optim: {optimizer: AdamW, grad_clip: 5.0, schedule: warmup_cosine, warmup: 0.05}

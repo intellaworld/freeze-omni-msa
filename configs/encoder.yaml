@@ -1,0 +1,26 @@
+# Reference hyperparameters from the paper (Section 4.3–4.4). Documentation only; not a runnable config.
+backbone:
+  llm: Qwen2-7B-Instruct
+  frozen: true
+  hidden_size: 3584
+encoder:
+  subsampling: conv4x
+  layers: 12
+  attention_heads: 8
+  attention_dim: 256
+  chunking:
+    fixed: {chunk_size: 4, ms: 160}
+    dynamic: {max_chunk_size: 16, max_ms: 640}
+stages:
+  1: {task: ctc_char_asr, lr_peak: 2.0e-4, weight_decay: 0.01, effective_batch: 128, grad_accum: 8, batch_size: 16}
+  2: {task: speech_to_transcript, trains: [encoder, adapter], lr: 1.0e-4, batch_size: 4}
+  3: {task: spoken_qa, trains: [prompt_embeddings], frozen: [encoder, adapter], loss: ce_answer_tokens, lr: 6.0e-4, batch_size: 4}
+optim:
+  optimizer: AdamW
+  grad_clip: 5.0
+  schedule: warmup_cosine
+  warmup: 0.05
+  weight_decay_range: [1.0e-6, 1.0e-2]
+  early_stopping_patience: 10
+  max_epochs_range: [30, 300]
+hardware: 1x NVIDIA H100 PCIe
